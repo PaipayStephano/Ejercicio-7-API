@@ -16,24 +16,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mexiti.catphotoapp.R
 import com.mexiti.catphotoapp.ui.screens.HomeScreen
-import com.mexiti.catphotoapp.viewmodel.CatViewModel
+import com.mexiti.catphotoapp.viewmodel.DogViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatApp(){
+fun CatApp() {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = { CatTopBar(scrollBehavior = scrollBehavior)}
-    ) {
-        Surface(
-            modifier = Modifier.fillMaxSize()) {
-            val catViewModel:CatViewModel = viewModel()
-            HomeScreen(catUiState = catViewModel.catUiState, contentPadding = it)
-
-        }
-
+        topBar = {  CatTopBar(scrollBehavior = scrollBehavior) }
+    ) { innerPadding ->
+        // Quita fillMaxSize aquí, solo aplica padding del scaffold
+        HomeScreen(
+            catUiState = viewModel<DogViewModel>().catUiState,
+            contentPadding = innerPadding
+        )
     }
 }
 
